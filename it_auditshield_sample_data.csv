@@ -1,0 +1,13 @@
+audit_id,department,asset_name,asset_type,risk_level,likelihood,impact,risk_score,assessment_status,finding,recommendation,remediation_status,audit_date
+AUD-001,IT Operations,SRV-APP-01,Application Server,High,4,4,16,Fail,Operating system patches are overdue,Apply latest security patches and verify versions,In Progress,2026-11-18
+AUD-002,Finance,WS-FIN-04,Workstation,Medium,3,3,9,Fail,Local administrator access is assigned broadly,Restrict admin privileges and review group membership,Open,2026-11-19
+AUD-003,Human Resources,LAP-HR-02,Laptop,Low,2,2,4,Pass,Disk encryption is enabled,Continue periodic encryption verification,Resolved,2026-11-20
+AUD-004,Network,RTR-HQ-01,Router,Critical,5,4,20,Fail,Firewall rule review is overdue,Review and remove unnecessary firewall rules,Open,2026-11-21
+AUD-005,IT Operations,DB-CORE-01,Database Server,High,4,5,20,Fail,Database backup restoration has not been tested,Perform a restore test and document evidence,In Progress,2026-11-22
+AUD-006,Sales,WS-SAL-07,Workstation,Low,2,3,6,Pass,Endpoint protection is active,Keep endpoint signatures and engine updated,Resolved,2026-11-23
+AUD-007,Network,WIFI-GUEST-01,Wireless Network,High,4,3,12,Fail,Guest Wi-Fi segmentation needs validation,Verify guest isolation from internal network,Open,2026-11-24
+AUD-008,Finance,USR-FIN-12,User Account,Medium,3,4,12,Fail,MFA is not enabled for one account,Enable MFA and confirm enrollment,In Progress,2026-11-25
+AUD-009,Human Resources,FILE-HR-01,File Server,Medium,3,3,9,Pass,Access permissions were reviewed,Retain approval evidence and review quarterly,Resolved,2026-11-26
+AUD-010,IT Operations,MON-LOG-01,Monitoring System,High,4,4,16,Fail,Log retention settings are below policy target,Configure retention and validate log availability,Open,2026-11-27
+AUD-011,Sales,LAP-SAL-03,Laptop,Low,1,3,3,Pass,Operating system updates are current,Continue monthly patch checks,Resolved,2026-11-28
+AUD-012,Network,SW-CORE-02,Network Switch,Medium,3,4,12,Not Assessed,Configuration backup evidence is unavailable,Collect configuration backup and review securely,Open,2026-11-29
