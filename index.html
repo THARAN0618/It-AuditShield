@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>IT AuditShield – IT Infrastructure &amp; Security Audit Dashboard</title>
+
+<!-- External fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+
+<!-- External libraries (CDN) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+
+<!-- Application stylesheet -->
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">
+      <!-- Shield SVG icon — monochrome, no emoji -->
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L4 5v6c0 5.25 3.4 10.15 8 11.35C16.6 21.15 20 16.25 20 11V5l-8-3z"/></svg>
+    </div>
+    <div>
+      <div class="logo-text">IT AuditShield</div>
+      <div class="logo-sub">Security Audit Platform</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-label">Overview</div>
+    <a class="nav-item active" href="#" data-section="overview" onclick="navigate(this); return false;">
+      <span class="nav-icon">
+        <svg viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
+      </span>
+      Dashboard Overview
+    </a>
+
+    <div class="nav-label">Audit Sections</div>
+    <a class="nav-item" href="#" data-section="governance" onclick="navigate(this); return false;">
+      <span class="nav-icon">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1L2 4v4c0 3.5 2.5 6.75 6 7.5 3.5-.75 6-4 6-7.5V4L8 1zm0 2.2l4 2v3.3c0 2.4-1.7 4.6-4 5.3-2.3-.7-4-2.9-4-5.3V5.2l4-2z"/></svg>
+      </span>
+      Governance &amp; Compliance
+    </a>
+    <a class="nav-item" href="#" data-section="infrastructure" onclick="navigate(this); return false;">
+      <span class="nav-icon">
+        <svg viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="4" width="14" height="4" rx="1"/><rect x="1" y="10" width="14" height="4" rx="1"/><circle cx="12.5" cy="6" r="1"/><circle cx="12.5" cy="12" r="1"/></svg>
+      </span>
+      IT Infrastructure
+    </a>
+    <a class="nav-item" href="#" data-section="datasec" onclick="navigate(this); return false;">
+      <span class="nav-icon">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a3 3 0 00-3 3v1H4a1 1 0 00-1 1v8a1 1 0 001 1h8a1 1 0 001-1V6a1 1 0 00-1-1h-1V4a3 3 0 00-3-3zm0 1.5a1.5 1.5 0 011.5 1.5v1h-3V4A1.5 1.5 0 018 2.5zM8 9a1 1 0 110 2 1 1 0 010-2z"/></svg>
+      </span>
+      Data Security
+    </a>
+    <a class="nav-item" href="#" data-section="access" onclick="navigate(this); return false;">
+      <span class="nav-icon">
+        <svg viewBox="0 0 16 16" fill="currentColor"><circle cx="6" cy="5" r="3"/><path d="M1 13c0-2.76 2.24-5 5-5s5 2.24 5 5H1z"/><path d="M11 7l1.5 1.5L15 6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      </span>
+      Access Control
+    </a>
+    <a class="nav-item" href="#" data-section="monitoring" onclick="navigate(this); return false;">
+      <span class="nav-icon">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 10h2l2-6 2 9 2-6 1 3h3" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      Monitoring &amp; Incidents
+    </a>
+    <a class="nav-item" href="#" data-section="analytics" onclick="navigate(this); return false;">
+      <span class="nav-icon">
+        <svg viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="8" width="3" height="6"/><rect x="6" y="4" width="3" height="10"/><rect x="11" y="1" width="3" height="13"/></svg>
+      </span>
+      Analytics
+    </a>
+    <a class="nav-item" href="#" data-section="risks" onclick="navigate(this); return false;">
+      <span class="nav-icon">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1L1 14h14L8 1zm0 3l4.5 8H3.5L8 4zm-.75 3v2.5h1.5V7h-1.5zm0 3.5v1.5h1.5v-1.5h-1.5z"/></svg>
+      </span>
+      Top IT Risks
+    </a>
+
+    <div class="nav-label">Tools</div>
+    <a class="nav-item" href="#" onclick="openModal(); return false;">
+      <span class="nav-icon">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1v8M5 6l3 3 3-3M2 11v2a1 1 0 001 1h10a1 1 0 001-1v-2" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      Import Data
+    </a>
+    <a class="nav-item" href="#" onclick="exportCSV(); return false;">
+      <span class="nav-icon">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 10V2M5 7l3 3 3-3M2 11v2a1 1 0 001 1h10a1 1 0 001-1v-2" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      Export CSV
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="sidebar-footer-text">IT AuditShield &nbsp;&middot;&nbsp; IBM Capstone</div>
+  </div>
+</aside>
+
+<!-- MAIN WRAP -->
+<div class="main-wrap" id="mainWrap">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <button class="hamburger" id="hamburger" onclick="toggleSidebar()" aria-label="Toggle sidebar">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect y="2" width="16" height="1.5" rx=".75"/><rect y="7.25" width="16" height="1.5" rx=".75"/><rect y="12.5" width="16" height="1.5" rx=".75"/></svg>
+      </button>
+      <div class="header-title">IT AuditShield</div>
+      <span class="header-badge sample" id="dataBadge">Sample Data</span>
+    </div>
+    <div class="header-right">
+      <button class="btn-export" onclick="exportCSV()" title="Export current data as CSV">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10V2M5 7l3 3 3-3M2 11v2a1 1 0 001 1h10a1 1 0 001-1v-2"/></svg>
+        Export CSV
+      </button>
+      <button class="btn-upload" onclick="openModal()">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1v8M5 6l3-3 3 3M2 11v2a1 1 0 001 1h10a1 1 0 001-1v-2"/></svg>
+        Import Data
+      </button>
+      <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle dark/light mode" aria-label="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <!-- CONTENT — section panels (SPA navigation) -->
+  <main class="content">
+
+    <!-- OVERVIEW -->
+    <section class="section-panel active" id="section-overview">
+      <div class="summary-grid" id="summaryCards">
+        <div class="summary-card blue">
+          <div class="sc-label">Total Responses</div>
+          <div class="sc-value" id="totalResponses">—</div>
+          <div class="sc-sub">Survey respondents</div>
+        </div>
+        <div class="summary-card green">
+          <div class="sc-label">Overall Security Score</div>
+          <div class="sc-value" id="overallScore">—</div>
+          <div class="sc-sub">Based on Yes/No responses</div>
+        </div>
+        <div class="summary-card amber">
+          <div class="sc-label">Cloud Adoption Rate</div>
+          <div class="sc-value" id="cloudAdoption">—</div>
+          <div class="sc-sub">Cloud services deployed</div>
+        </div>
+        <div class="summary-card red">
+          <div class="sc-label">Data Protection Level</div>
+          <div class="sc-value" id="dataProtection">—</div>
+          <div class="sc-sub">Encryption &amp; backup score</div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div class="section-dot"></div>
+        <div class="section-title">Section Score Summary</div>
+        <div class="section-count" id="sectionCount"></div>
+      </div>
+      <div class="chart-grid-32">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Section-wise Compliance Scores</div>
+              <div class="card-subtitle">Yes responses as % of total</div>
+            </div>
+            <span class="badge badge-blue">All Sections</span>
+          </div>
+          <div class="chart-wrap chart-wrap-md"><canvas id="sectionBarChart"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Overall Compliance Split</div>
+              <div class="card-subtitle">Yes vs No aggregate</div>
+            </div>
+            <span class="badge badge-green">Summary</span>
+          </div>
+          <div class="chart-wrap chart-wrap-md"><canvas id="overallDonut"></canvas></div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div class="section-dot"></div>
+        <div class="section-title">Detailed Scoring Breakdown</div>
+      </div>
+      <div class="card" style="margin-bottom:20px;">
+        <table class="score-table" id="scoreTable">
+          <thead>
+            <tr>
+              <th>Section</th><th>Yes</th><th>No</th><th>Score</th><th>Progress</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="scoreTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- GOVERNANCE -->
+    <section class="section-panel" id="section-governance">
+      <div class="section-header"><div class="section-dot"></div><div class="section-title">1 · Governance &amp; Compliance</div></div>
+      <div class="chart-grid-2">
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">Policy &amp; Framework Adoption</div><div class="card-subtitle">Key governance indicators</div></div><span class="badge badge-blue">Governance</span></div>
+          <div class="chart-wrap chart-wrap-md"><canvas id="govBarChart"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">Compliance Status Distribution</div><div class="card-subtitle">ISO/GDPR/SOC2 alignment</div></div><span class="badge badge-blue">Compliance</span></div>
+          <div class="chart-wrap chart-wrap-md"><canvas id="compliancePieChart"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFRASTRUCTURE -->
+    <section class="section-panel" id="section-infrastructure">
+      <div class="section-header"><div class="section-dot"></div><div class="section-title">2 · IT Infrastructure &amp; Cloud Systems</div></div>
+      <div class="chart-grid-3">
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">Cloud Services Used</div></div><span class="badge badge-amber">Cloud</span></div>
+          <div class="chart-wrap chart-wrap-sq"><canvas id="cloudDonutChart"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">Infrastructure Uptime</div><div class="card-subtitle note">&#9888; Sample illustration data</div></div><span class="badge badge-amber">SLA</span></div>
+          <div class="chart-wrap chart-wrap-sq"><canvas id="uptimeBarChart"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">Patch Management</div><div class="card-subtitle note">&#9888; Sample illustration data</div></div><span class="badge badge-amber">Updates</span></div>
+          <div class="chart-wrap chart-wrap-sq"><canvas id="patchPieChart"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATA SECURITY -->
+    <section class="section-panel" id="section-datasec">
+      <div class="section-header"><div class="section-dot"></div><div class="section-title">3 · Data Security &amp; Protection</div></div>
+      <div class="chart-grid-2">
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">Encryption &amp; Backup Status</div><div class="card-subtitle">Data protection controls</div></div><span class="badge badge-red">Critical</span></div>
+          <div class="chart-wrap chart-wrap-md"><canvas id="encryptionBarChart"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">DLP &amp; Classification</div><div class="card-subtitle">Data handling maturity</div></div><span class="badge badge-red">DLP</span></div>
+          <div class="chart-wrap chart-wrap-md"><canvas id="dlpDonutChart"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCESS CONTROL -->
+    <section class="section-panel" id="section-access">
+      <div class="section-header"><div class="section-dot"></div><div class="section-title">4 · Access Control &amp; Identity Management</div></div>
+      <div class="chart-grid-3">
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">MFA Adoption</div></div><span class="badge badge-green">Auth</span></div>
+          <div class="chart-wrap chart-wrap-sq"><canvas id="mfaDonutChart"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">Privileged Access Controls</div></div><span class="badge badge-green">IAM</span></div>
+          <div class="chart-wrap chart-wrap-sq"><canvas id="pamBarChart"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">Access Review Frequency</div><div class="card-subtitle note">&#9888; Sample illustration data</div></div><span class="badge badge-green">Review</span></div>
+          <div class="chart-wrap chart-wrap-sq"><canvas id="accessReviewPieChart"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MONITORING -->
+    <section class="section-panel" id="section-monitoring">
+      <div class="section-header"><div class="section-dot"></div><div class="section-title">5 · Monitoring &amp; Incident Management</div></div>
+      <div class="chart-grid-2">
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">Incident Response Capabilities</div><div class="card-subtitle">Readiness indicators</div></div><span class="badge badge-amber">Incidents</span></div>
+          <div class="chart-wrap chart-wrap-md"><canvas id="incidentBarChart"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">SIEM &amp; Log Monitoring</div><div class="card-subtitle">Visibility coverage</div></div><span class="badge badge-amber">SIEM</span></div>
+          <div class="chart-wrap chart-wrap-md"><canvas id="siemDonutChart"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALYTICS -->
+    <section class="section-panel" id="section-analytics">
+      <div class="section-header"><div class="section-dot"></div><div class="section-title">6 · Analytics &amp; Dashboard Governance</div></div>
+      <div class="chart-grid-2">
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">BI Tool Usage &amp; Coverage</div><div class="card-subtitle">Analytics maturity</div></div><span class="badge badge-blue">BI</span></div>
+          <div class="chart-wrap chart-wrap-md"><canvas id="biBarChart"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">Dashboard Access Controls</div><div class="card-subtitle note">&#9888; Sample illustration data</div></div><span class="badge badge-blue">Governance</span></div>
+          <div class="chart-wrap chart-wrap-md"><canvas id="dashGovPieChart"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOP RISKS -->
+    <section class="section-panel" id="section-risks">
+      <div class="section-header"><div class="section-dot"></div><div class="section-title">Top IT Risks</div></div>
+      <div class="chart-grid-32">
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">Most Identified IT Risks</div><div class="card-subtitle">Frequency from survey responses</div></div><span class="badge badge-red">High Priority</span></div>
+          <div class="chart-wrap chart-wrap-lg"><canvas id="riskBarChart"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">Risk Severity Breakdown</div></div><span class="badge badge-red">Severity</span></div>
+          <div style="margin-bottom:12px;"><div class="chart-wrap" style="height:170px;"><canvas id="riskDonutChart"></canvas></div></div>
+          <div class="risk-list" id="riskList"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span>IT AuditShield</span>
+    <span class="footer-sep">&middot;</span>
+    <span>IBM Capstone Project</span>
+    <span class="footer-sep">&middot;</span>
+    <span>All data processed client-side</span>
+    <span class="footer-warning">&#9888; Sample data active &mdash; import CSV/JSON for real audit data</span>
+  </footer>
+</div>
+
+<!-- IMPORT DATA MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-title">Import Survey Data</div>
+    <div class="modal-sub">Upload a JSON or CSV file exported from Google Forms or your survey tool.</div>
+    <div class="drop-zone" id="dropZone"
+         onclick="document.getElementById('fileInput').click()"
+         ondragover="handleDrag(event,true)"
+         ondragleave="handleDrag(event,false)"
+         ondrop="handleDrop(event)">
+      <div class="drop-icon">&#128194;</div>
+      <div class="drop-text">Click to browse or drag &amp; drop</div>
+      <div class="drop-sub">Supports .json and .csv &middot; Max 10&nbsp;MB</div>
+    </div>
+    <input type="file" id="fileInput" accept=".json,.csv" onchange="handleFile(event)">
+    <div class="modal-hint">
+      <strong>Expected format:</strong> Each row/object should have fields named after audit
+      questions with &ldquo;Yes&rdquo; or &ldquo;No&rdquo; values.
+      See sample data loaded by default.
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn-primary" onclick="loadSampleData()">Load Sample Data</button>
+    </div>
+  </div>
+</div>
+
+<!-- Application script (defer ensures DOM is ready) -->
+<script src="script.js" defer></script>
+</body>
+</html>
